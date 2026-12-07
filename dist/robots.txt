@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-# Sitemap será adicionado após confirmação do domínio oficial.
+Sitemap: https://rodrigomedeiros-fisio.netlify.app/sitemap.xml

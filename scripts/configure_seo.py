@@ -58,7 +58,7 @@ tags.append('<script type="application/ld+json">'+json.dumps({'@context':'https:
 html = (DIST/'index.html').read_text(encoding='utf-8')
 html = re.sub(r'<title>.*?</title>', '<title>'+title+'</title>', html)
 html = re.sub(r'<meta name="description"[^>]*>', '<meta name="description" content="'+description+'">', html)
-html = re.sub(r'\n?<!-- SEO START -->.*?<!-- SEO END -->', '', html, flags=re.S)
+html = re.sub(r'\n*<!-- SEO START -->.*?<!-- SEO END -->\n*', '\n', html, flags=re.S)
 html = html.replace('</head>', '\n<!-- SEO START -->\n'+'\n'.join(tags)+'\n<!-- SEO END -->\n</head>')
 (DIST/'index.html').write_text(html, encoding='utf-8')
 (DIST/'robots.txt').write_text('User-agent: *\nAllow: /\n'+('Sitemap: '+base+'/sitemap.xml\n' if base else '# Sitemap será adicionado após confirmação do domínio oficial.\n'), encoding='utf-8')
